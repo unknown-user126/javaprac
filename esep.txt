@@ -1,0 +1,694 @@
+Exp 1: Prime Range & Fibonacci Generator (Branching & Looping)
+import java.util.Scanner;
+public class PrimeFibonacci {
+    static boolean isPrime(int num) {
+        if (num < 2) return false;
+        for (int i = 2; i * i <= num; i++) {
+            if (num % i == 0) return false;
+        }
+        return true;
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter first number: ");
+        int n1 = sc.nextInt();
+        System.out.print("Enter second number: ");
+        int n2 = sc.nextInt();
+        if (n1 > n2) {
+            int temp = n1;
+            n1 = n2;
+            n2 = temp;
+        }
+        int smallest = -1;
+        int largest = -1;
+        int count = 0;
+        for (int num = n1; num <= n2; num++) {
+            if (isPrime(num)) {
+                if (smallest == -1) {
+                    smallest = num;
+                }
+                largest = num;
+                count++;
+            }
+        }
+        if (count == 0) {
+            System.out.println("No prime numbers found in the given range.");
+        } else if (count == 1) {
+            System.out.println("Result: " + smallest);
+        } else {
+            long first = smallest;
+            long second = largest;
+            for (int pos = 3; pos <= count; pos++) {
+                long next = first + second;
+                first = second;
+                second = next;
+            }
+            System.out.println("Result: " + second);
+        }
+        sc.close();
+    }
+}
+
+Exp 2: Restaurant Menu Management (Classes & Objects)
+import java.util.Scanner;
+class HotelMenu {
+    String itemName;
+    String itemIngredients;
+    double price;
+    void acceptDetails() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter your desired Item Name: ");
+        itemName = sc.nextLine();
+        System.out.print("Chef Please Enter the Ingredients: ");
+        itemIngredients = sc.nextLine();
+        System.out.print("Enter the Price of the Masterpiece: ");
+        price = sc.nextDouble();
+    }
+    void displayDetails() {
+        System.out.println("Item Name: " + itemName);
+        System.out.println("Ingredients: " + itemIngredients);
+        System.out.println("Price: " + price);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        HotelMenu menuItem = new HotelMenu();
+        menuItem.acceptDetails();
+        menuItem.displayDetails();
+    }
+}
+
+Exp 3: Cricket League Player Leaderboard (Arrays & Sorting)
+import java.util.Scanner;
+class Player {
+    String teamName;
+    String playerName;
+    float battingAvg;
+    void accept(Scanner sc) {
+        System.out.print("Enter Team Name: ");
+        teamName = sc.nextLine();
+        System.out.print("Enter Player Name: ");
+        playerName = sc.nextLine();
+        System.out.print("Enter Player's Batting Average: ");
+        battingAvg = sc.nextFloat();
+        sc.nextLine(); // Consume leftover newline
+    }
+    void display() {
+        System.out.printf("%-20s %-20s %10.2f%n", teamName, playerName, battingAvg);
+    }
+}
+public class CricketLeague {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("How many player statistics to add? ");
+        int n = sc.nextInt();
+        sc.nextLine();
+        Player[] players = new Player[n];
+        for (int i = 0; i < n; i++) {
+            System.out.println("\n--- Enter Player " + (i + 1) + " ---");
+            players[i] = new Player();
+            players[i].accept(sc);
+        }
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (players[j].battingAvg < players[j + 1].battingAvg) {
+                    Player temp = players[j];
+                    players[j] = players[j + 1];
+                    players[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("\n--- Player Statistics (Descending Order) ---");
+        System.out.printf("%-20s %-20s %10s%n", "Player Team", "Player Name", "Avg Runs");
+        System.out.printf("%-20s %-20s %10s%n", "--------------------", "--------------------", "----------");
+        for (int i = 0; i < n; i++) {
+            players[i].display();
+        }
+        sc.close();
+    }
+}
+
+Exp 4: Text Formatting Utility (String Handling Functions)
+import java.util.Scanner;
+class MyStr {
+    public static boolean isPalindrome(String str) {
+        String cleaned = str.replaceAll("\\s+", "").toLowerCase();
+        String reversed = new StringBuilder(cleaned).reverse().toString();
+        return cleaned.equals(reversed);
+    }
+    public static String capitalizeWords(String str) {
+        String trimmed = str.trim();
+        if (trimmed.isEmpty()) return "";
+        String[] words = trimmed.split("\\s+");
+        StringBuilder result = new StringBuilder();
+        for (String word : words) {
+            String capitalized = word.substring(0, 1).toUpperCase()
+                               + word.substring(1).toLowerCase();
+            result.append(capitalized).append(" ");
+        }
+        return result.toString().trim();
+    }
+}
+public class StringUtility {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter a String: ");
+        String input = sc.nextLine();
+        boolean pal = MyStr.isPalindrome(input);
+        System.out.println("Is Palindrome? " + pal);
+        String capped = MyStr.capitalizeWords(input);
+        System.out.println("Capitalized version: " + capped);
+        sc.close();
+    }
+}
+
+Exp 5: Complex Number Addition (Constructor Overloading)
+import java.util.Scanner;
+class ComplexNumber {
+    int real_part;
+    int imag_part;
+    ComplexNumber() {
+        real_part = 0;
+        imag_part = 0;
+    }
+    ComplexNumber(int value) {
+        real_part = value;
+        imag_part = value;
+    }
+    ComplexNumber(int real, int imag) {
+        real_part = real;
+        imag_part = imag;
+    }
+    ComplexNumber add(ComplexNumber c) {
+        return new ComplexNumber(real_part + c.real_part,
+                imag_part + c.imag_part);
+    }
+    void display() {
+        System.out.println(real_part + " + " + imag_part + "i");
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter First Complex Number");
+        System.out.print("Real Part: ");
+        int r1 = sc.nextInt();
+        System.out.print("Imaginary Part: ");
+        int i1 = sc.nextInt();
+        System.out.println("Enter Second Complex Number");
+        System.out.print("Real Part: ");
+        int r2 = sc.nextInt();
+        System.out.print("Imaginary Part: ");
+        int i2 = sc.nextInt();
+        ComplexNumber C1 = new ComplexNumber(r1, i1);
+        ComplexNumber C2 = new ComplexNumber(r2, i2);
+        ComplexNumber C3 = C1.add(C2);
+        System.out.print("Result (C3) = ");
+        C3.display();
+    }
+}
+
+Exp 6: Area Calculator using User-Defined Package (org.MyPack)
+// ==========================================
+// FILE 1: org/MyPack/Area.java
+// ==========================================
+package org.MyPack;
+public class Area {
+    public double rectangle(double length, double breadth) {
+        return length * breadth;
+    }
+    public double square(double side) {
+        return side * side;
+    }
+    public double circle(double radius) {
+        return Math.PI * radius * radius;
+    }
+}
+// ==========================================
+// FILE 2: Demo.java (Outside org.MyPack)
+// Compile: javac -d . org/MyPack/Area.java Demo.java
+// Run    : java Demo
+// ==========================================
+import org.MyPack.Area;
+import java.util.Scanner;
+public class Demo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Area areaObj = new Area();
+        int choice;
+        do {
+            System.out.println("\n===== AREA CALCULATOR =====");
+            System.out.println("1. Rectangle");
+            System.out.println("2. Square");
+            System.out.println("3. Circle");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter length: ");
+                    double length = sc.nextDouble();
+                    System.out.print("Enter breadth: ");
+                    double breadth = sc.nextDouble();
+                    System.out.println("Area of Rectangle: " + areaObj.rectangle(length, breadth));
+                    break;
+                case 2:
+                    System.out.print("Enter side: ");
+                    double side = sc.nextDouble();
+                    System.out.println("Area of Square: " + areaObj.square(side));
+                    break;
+                case 3:
+                    System.out.print("Enter radius: ");
+                    double radius = sc.nextDouble();
+                    System.out.printf("Area of Circle: %.2f%n", areaObj.circle(radius));
+                    break;
+                case 4:
+                    System.out.println("Thank you for using Area Calculator!");
+                    break;
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+        } while (choice != 4);
+        sc.close();
+    }
+}
+
+Exp 7: Staff Management System (Hierarchical Inheritance)
+import java.util.Scanner;
+class Staff {
+    int code;
+    String name;
+    String address;
+    Staff(Scanner sc) {
+        System.out.print("Enter Code: ");
+        code = sc.nextInt();
+        System.out.print("Enter Name: ");
+        name = sc.next();
+        System.out.print("Enter Address: ");
+        address = sc.next();
+    }
+    void disp() {
+        System.out.println("\n ||------Staff Details------||");
+        System.out.println("ID Code: " + code);
+        System.out.println("Name: " + name);
+        System.out.println("Address: " + address);
+    }
+}
+class Teacher extends Staff {
+    String subject;
+    String publication;
+    Teacher(Scanner sc) {
+        super(sc);
+        System.out.print("Enter Subject: ");
+        subject = sc.next();
+        System.out.print("Enter Publication: ");
+        publication = sc.next();
+    }
+    void disp() {
+        super.disp();
+        System.out.println("Subject: " + subject);
+        System.out.println("Publication: " + publication);
+    }
+}
+class Typist extends Staff {
+    int speed;
+    Typist(Scanner sc) {
+        super(sc);
+        System.out.print("Enter Typing Speed: ");
+        speed = sc.nextInt();
+    }
+    void disp() {
+        super.disp();
+        System.out.println("Typing Speed: " + speed + " words per minute");
+    }
+}
+class Officer extends Staff {
+    String grade;
+    Officer(Scanner sc) {
+        super(sc);
+        System.out.print("Enter Grade: ");
+        grade = sc.next();
+    }
+    void disp() {
+        super.disp();
+        System.out.println("Grade: " + grade);
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("\nEnter Staff Type:\n1. Teacher\n2. Typist\n3. Officer\n4. Exit");
+        while (true) {
+            System.out.print("\n Staff Type: ");
+            int choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    Teacher t = new Teacher(sc);
+                    t.disp();
+                    break;
+                case 2:
+                    Typist ty = new Typist(sc);
+                    ty.disp();
+                    break;
+                case 3:
+                    Officer o = new Officer(sc);
+                    o.disp();
+                    System.out.println("Exiting Program....");
+                    break;
+                case 4:
+                    return;
+                default:
+                    System.out.println("Invalid Choice");
+            }
+        }
+    }
+}
+
+
+Exp 8: Student Marksheet System (Multi-Level Inheritance & Interface)
+import java.util.Scanner;
+interface MarksheetInterface {
+    String COLLEGE_NAME = "SAKEC"; // Implicitly public static final
+    void calculate();
+    void display();
+}
+class Student {
+    int rollNo;
+    String name;
+    public Student(int rollNo, String name) {
+        this.rollNo = rollNo;
+        this.name = name;
+    }
+}
+class Test extends Student {
+    double subject1;
+    double subject2;
+    public Test(int rollNo, String name, double subject1, double subject2) {
+        super(rollNo, name);
+        this.subject1 = subject1;
+        this.subject2 = subject2;
+    }
+}
+class Marksheet extends Test implements MarksheetInterface {
+    double average;
+    public Marksheet(int rollNo, String name, double subject1, double subject2) {
+        super(rollNo, name, subject1, subject2);
+    }
+    @Override
+    public void calculate() {
+        average = (subject1 + subject2) / 2.0;
+    }
+    @Override
+    public void display() {
+        System.out.println("\n========= STUDENT MARKSHEET =========");
+        System.out.println("College Name    : " + COLLEGE_NAME);
+        System.out.println("Roll No         : " + rollNo);
+        System.out.println("Name            : " + name);
+        System.out.println("Subject 1 Marks : " + subject1);
+        System.out.println("Subject 2 Marks : " + subject2);
+        System.out.println("Average Marks   : " + average);
+        System.out.println("=====================================");
+    }
+}
+public class MarksheetDemo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Roll No: ");
+        int rollNo = sc.nextInt();
+        sc.nextLine(); // Consume leftover newline
+        System.out.print("Enter Name: ");
+        String name = sc.nextLine();
+        System.out.print("Enter Subject 1 Marks: ");
+        double subject1 = sc.nextDouble();
+        System.out.print("Enter Subject 2 Marks: ");
+        double subject2 = sc.nextDouble();
+        Marksheet marksheet = new Marksheet(rollNo, name, subject1, subject2);
+        marksheet.calculate();
+        marksheet.display();
+        sc.close();
+    }
+}
+
+Exp 9: Shopping List Manager using Vector (Collections Framework)
+import java.util.Scanner;
+import java.util.Vector;
+public class ShoppingListManager {
+    public static void main(String[] args) {
+        Vector<String> shoppingList = new Vector<>();
+        Scanner sc = new Scanner(System.in);
+        int choice;
+        do {
+            System.out.println("Select the choice:");
+            System.out.println("1) Add");
+            System.out.println("2) Remove");
+            System.out.println("3) Search");
+            System.out.println("4) Display");
+            System.out.println("5) Exit");
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter the item to Add: ");
+                    String itemToAdd = sc.nextLine();
+                    shoppingList.add(itemToAdd);
+                    System.out.println("'" + itemToAdd + "' added to the list.\n");
+                    break;
+                case 2:
+                    System.out.print("Enter the item to Remove: ");
+                    String itemToRemove = sc.nextLine();
+                    if (shoppingList.remove(itemToRemove)) {
+                        System.out.println("'" + itemToRemove + "' removed from the list.\n");
+                    } else {
+                        System.out.println("Item '" + itemToRemove + "' not found in the list.\n");
+                    }
+                    break;
+                case 3:
+                    System.out.print("Enter the item to Search: ");
+                    String itemToSearch = sc.nextLine();
+                    int index = shoppingList.indexOf(itemToSearch);
+                    if (index != -1) {
+                        System.out.println("'" + itemToSearch + "' found at position " + (index + 1) + ".\n");
+                    } else {
+                        System.out.println("'" + itemToSearch + "' not found in the list.\n");
+                    }
+                    break;
+                case 4:
+                    System.out.println("Given List:");
+                    if (shoppingList.isEmpty()) {
+                        System.out.println("  (The list is empty)");
+                    } else {
+                        for (int i = 0; i < shoppingList.size(); i++) {
+                            System.out.println("  " + (i + 1) + ". " + shoppingList.get(i));
+                        }
+                    }
+                    System.out.println();
+                    break;
+                case 5:
+                    System.out.println("Exiting program!");
+                    break;
+                default:
+                    System.out.println("Invalid choice! Please select 1 to 5.\n");
+            }
+        } while (choice != 5);
+        sc.close();
+    }
+}
+
+Exp 10: National Database Validator (User-Defined Exception Handling)
+import java.util.Scanner;
+class InvalidCountryException extends Exception {
+    public InvalidCountryException(String message) {
+        super(message);
+    }
+}
+public class NationalDatabase {
+    static void validateCountry(String country) throws InvalidCountryException {
+        if (!country.trim().equals("INDIA")) {
+            throw new InvalidCountryException("Invalid country! Only INDIA is allowed.");
+        }
+        System.out.println("Access Granted! Welcome to National Database.");
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.print("Enter Country name: ");
+            String country = sc.nextLine();
+            validateCountry(country);
+        } catch (InvalidCountryException e) {
+            System.out.println("Exception Caught: " + e.getMessage());
+        } finally {
+            sc.close();
+        }
+    }
+}
+
+Exp 11: Alternating 1A2B3C...26Z Pattern (Multithreading)
+class Num extends Thread
+{
+	public void run()
+	{
+		for (int i = 1; i <= 26; i++) 
+		{
+			System.out.print(i);
+			try {
+				Thread.sleep(100);
+			} 
+			catch (InterruptedException e) {
+			}
+		}
+	}
+}
+class Alp extends Thread 
+{
+	public void run() 
+	{
+		for (char c = 'A'; c <= 'Z'; c++) 
+		{
+			System.out.print(c);
+			try 
+			{
+				Thread.sleep(102);
+			} catch (InterruptedException e) {
+			}
+		}
+	}
+}
+public class Main {
+	public static void main(String[] args)
+	{
+		Num n = new Num();
+		Alp a = new Alp();
+		n.start();
+		a.start();
+	}
+}
+
+Exp 12: Interactive Arithmetic Calculator (Java Swing GUI)
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+public class SwingCalculator {
+    private static JTextField display;
+    private static double firstNumber = 0;
+    private static String operator = "";
+    private static boolean newNumber = true;
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(SwingCalculator::createAndShowGUI);
+    }
+    private static void createAndShowGUI() {
+        JFrame frame = new JFrame("Calculator");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(340, 460);
+        frame.setLocationRelativeTo(null);
+        frame.setResizable(false);
+        JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        display = new JTextField("0");
+        display.setFont(new Font("Arial", Font.BOLD, 28));
+        display.setHorizontalAlignment(JTextField.RIGHT);
+        display.setEditable(false);
+        display.setBackground(Color.WHITE);
+        display.setPreferredSize(new Dimension(310, 60));
+        mainPanel.add(display, BorderLayout.NORTH);
+        JPanel buttonPanel = new JPanel(new GridLayout(4, 4, 8, 8));
+        String[] buttons = {
+            "7", "8", "9", "/",
+            "4", "5", "6", "*",
+            "1", "2", "3", "-",
+            "0", ".", "=", "+"
+        };
+        for (String text : buttons) {
+            JButton button = new JButton(text);
+            button.setFont(new Font("Arial", Font.BOLD, 22));
+            button.setForeground(Color.WHITE);
+            button.setFocusPainted(false);
+            button.setOpaque(true);
+            button.setBorder(BorderFactory.createRaisedBevelBorder());
+            if (text.matches("[+\\-*/=]")) {
+                button.setBackground(new Color(245, 158, 11));   // Amber operators
+            } else if (text.equals(".")) {
+                button.setBackground(new Color(100, 100, 100));  // Gray decimal
+            } else {
+                button.setBackground(new Color(90, 130, 180));   // Steel-blue digits
+            }
+
+            button.addActionListener(new ButtonClickListener(text));
+            buttonPanel.add(button);
+        }
+        mainPanel.add(buttonPanel, BorderLayout.CENTER);
+        JButton clearBtn = new JButton("C (Clear)");
+        clearBtn.setFont(new Font("Arial", Font.BOLD, 18));
+        clearBtn.setBackground(new Color(200, 70, 70));
+        clearBtn.setForeground(Color.WHITE);
+        clearBtn.setFocusPainted(false);
+        clearBtn.setOpaque(true);
+        clearBtn.setPreferredSize(new Dimension(310, 44));
+        clearBtn.addActionListener(e -> resetCalculator());
+        mainPanel.add(clearBtn, BorderLayout.SOUTH);
+        frame.add(mainPanel);
+        frame.setVisible(true);
+    }
+    private static void resetCalculator() {
+        display.setText("0");
+        firstNumber = 0;
+        operator = "";
+        newNumber = true;
+    }
+    static class ButtonClickListener implements ActionListener {
+        private final String command;
+
+        ButtonClickListener(String command) {
+            this.command = command;
+        }
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            if (display.getText().equals("Error")) {
+                resetCalculator();
+            }
+            if (command.matches("[0-9]")) {
+                if (newNumber || display.getText().equals("0")) {
+                    display.setText(command);
+                    newNumber = false;
+                } else {
+                    display.setText(display.getText() + command);
+                }
+            } else if (command.equals(".")) {
+                if (newNumber) {
+                    display.setText("0.");
+                    newNumber = false;
+                } else if (!display.getText().contains(".")) {
+                    display.setText(display.getText() + ".");
+                }
+            } else if (command.matches("[+\\-*/]")) {
+                firstNumber = Double.parseDouble(display.getText());
+                operator = command;
+                newNumber = true;
+            } else if (command.equals("=")) {
+                if (operator.isEmpty()) return;
+                double secondNumber = Double.parseDouble(display.getText());
+                double result = 0;
+                switch (operator) {
+                    case "+": result = firstNumber + secondNumber; break;
+                    case "-": result = firstNumber - secondNumber; break;
+                    case "*": result = firstNumber * secondNumber; break;
+                    case "/":
+                        if (secondNumber != 0) {
+                            result = firstNumber / secondNumber;
+                        } else {
+                            display.setText("Error");
+                            operator = "";
+                            newNumber = true;
+                            return;
+                        }
+                        break;
+                }
+                display.setText(String.valueOf(result));
+                operator = "";
+                newNumber = true;
+            }
+        }
+    }
+}
